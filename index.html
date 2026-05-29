@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ BarbieLand.com ✨ ur fave it-girl world</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka+One&family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
+</head>
+<body>
+
+  <!-- Glitter canvas overlay -->
+  <canvas id="glitter-canvas"></canvas>
+
+  <!-- Animated cursor trail -->
+  <div id="cursor-star">✦</div>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="screen-loading" class="screen active">
+    <div class="loading-inner">
+      <div class="loading-logo">
+        <span class="logo-barbie">Barbie</span><span class="logo-land">Land</span><span class="logo-com">.com</span>
+      </div>
+      <div class="loading-tagline">✦ ur glittery internet bestie ✦</div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+        <div class="loading-bar-shimmer"></div>
+      </div>
+      <div class="loading-tip" id="loading-tip">applying lip gloss...</div>
+      <div class="loading-hearts">
+        <span>💖</span><span>⭐</span><span>💗</span><span>✨</span><span>💞</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PROFILE / MYSPACE SCREEN ========== -->
+  <div id="screen-profile" class="screen">
+
+    <!-- Top Nav Bar (old-school browser toolbar vibes) -->
+    <nav class="top-nav">
+      <div class="nav-logo" onclick="showScreen('profile')">💖 BarbieLand</div>
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="showScreen('profile')">✦ Profile</button>
+        <button class="nav-btn" onclick="showScreen('avatar')">👗 Closet</button>
+        <button class="nav-btn" onclick="showScreen('bedroom')">🛏 Room</button>
+        <button class="nav-btn" onclick="showScreen('minigames')">🎀 Games</button>
+        <button class="nav-btn" onclick="showScreen('shop')">🛍 Mall</button>
+      </div>
+      <div class="nav-xp">
+        <span class="xp-label">✨ XP</span>
+        <div class="xp-bar-wrap"><div class="xp-bar" id="xp-bar-fill" style="width:34%"></div></div>
+        <span class="xp-num" id="xp-display">340 / 1000</span>
+      </div>
+    </nav>
+
+    <div class="profile-layout">
+
+      <!-- LEFT COLUMN -->
+      <aside class="profile-left">
+
+        <!-- Avatar Card -->
+        <div class="card avatar-card">
+          <div class="avatar-frame">
+            <div class="avatar-bg"></div>
+            <canvas id="avatar-canvas" width="160" height="220"></canvas>
+            <div class="avatar-sparkle-ring"></div>
+          </div>
+          <div class="avatar-name" id="profile-name">✨ Barbie Girl ✨</div>
+          <div class="avatar-handle" id="profile-handle">@glitterqueen2004</div>
+          <div class="mood-row">
+            <span class="mood-label">mood:</span>
+            <span class="mood-val" id="profile-mood">💅 fabulous</span>
+          </div>
+          <div class="online-dot-row"><span class="online-dot"></span> online now</div>
+          <button class="btn-rhinestone" onclick="openEditProfile()">✏️ edit profile</button>
+        </div>
+
+        <!-- Now Playing -->
+        <div class="card now-playing-card">
+          <div class="np-label">♪ now playing</div>
+          <div class="np-art">🎀</div>
+          <div class="np-title" id="np-title">Toxic - Britney Spears</div>
+          <div class="np-progress-wrap">
+            <div class="np-progress" id="np-progress" style="width:60%"></div>
+          </div>
+          <div class="np-controls">
+            <button class="np-btn">⏮</button>
+            <button class="np-btn" id="play-btn" onclick="togglePlay()">⏸</button>
+            <button class="np-btn">⏭</button>
+          </div>
+        </div>
+
+        <!-- Charm Bracelet -->
+        <div class="card charm-card">
+          <div class="card-title">💎 charm bracelet</div>
+          <div class="charm-bracelet" id="charm-bracelet">
+            <span class="charm unlocked" title="Starter Charm">🌸</span>
+            <span class="charm unlocked" title="Glitter Star">⭐</span>
+            <span class="charm unlocked" title="Pink Heart">💗</span>
+            <span class="charm locked" title="???">🔒</span>
+            <span class="charm locked" title="???">🔒</span>
+            <span class="charm locked" title="???">🔒</span>
+          </div>
+          <div class="charm-hint">earn XP to unlock more ✨</div>
+        </div>
+
+      </aside>
+
+      <!-- CENTER COLUMN -->
+      <main class="profile-center">
+
+        <!-- About Me -->
+        <div class="card about-card">
+          <div class="card-title">💌 about me</div>
+          <div class="about-content" id="about-content">
+            <p>omg hiiiii!!! welcome 2 my profile 🥰 i'm basically obsessed with glitter, shopping, and looking cute 24/7 💅</p>
+            <p>fave things rn: <span class="highlight">juicy couture</span>, <span class="highlight">flip phones</span>, <span class="highlight">hot pink everything</span>, <span class="highlight">bedazzled accessories</span></p>
+            <p>if u like bratz, polly pocket &amp; old school barbie.com... we r literally soulmates 💖💖</p>
+            <p class="sparkle-text">✦ stay glittery ✦ stay gorgeous ✦ stay iconic ✦</p>
+          </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="card feed-card">
+          <div class="card-title">📱 recent activity</div>
+          <div class="feed-list" id="feed-list">
+            <div class="feed-item">
+              <span class="feed-icon">👗</span>
+              <span class="feed-text"><b>unlocked</b> the Juicy Couture tracksuit</span>
+              <span class="feed-time">2 mins ago</span>
+            </div>
+            <div class="feed-item">
+              <span class="feed-icon">💃</span>
+              <span class="feed-text"><b>scored 98%</b> on Dance Battle: Toxic</span>
+              <span class="feed-time">1 hr ago</span>
+            </div>
+            <div class="feed-item">
+              <span class="feed-icon">💌</span>
+              <span class="feed-text"><b>texted</b> crush 3 times (he hasn't replied 👀)</span>
+              <span class="feed-time">2 hrs ago</span>
+            </div>
+            <div class="feed-item">
+              <span class="feed-icon">🛍</span>
+              <span class="feed-text"><b>spent</b> 💰 200 on lip gloss collection</span>
+              <span class="feed-time">yesterday</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticker Collection -->
+        <div class="card stickers-card">
+          <div class="card-title">✨ sticker collection</div>
+          <div class="sticker-grid" id="sticker-grid">
+            <div class="sticker s1" title="BFF Forever">💖</div>
+            <div class="sticker s2" title="Glitter Queen">✨</div>
+            <div class="sticker s3" title="Mall Rat">🛍</div>
+            <div class="sticker s4" title="Lip Gloss Addict">💋</div>
+            <div class="sticker s5" title="Butterfly Effect">🦋</div>
+            <div class="sticker s6" title="Y2K Baby">📱</div>
+            <div class="sticker s7" title="Fashion Icon">👑</div>
+            <div class="sticker s8" title="Dance Queen">💃</div>
+            <div class="sticker locked-sticker" title="???">?</div>
+            <div class="sticker locked-sticker" title="???">?</div>
+            <div class="sticker locked-sticker" title="???">?</div>
+            <div class="sticker locked-sticker" title="???">?</div>
+          </div>
+        </div>
+
+        <!-- Comment Wall -->
+        <div class="card comments-card">
+          <div class="card-title">💬 comment wall</div>
+          <div class="comment-form">
+            <input class="comment-input" id="comment-input" type="text" placeholder="leave a sparkly comment... ✨" maxlength="100" />
+            <button class="btn-rhinestone small" onclick="postComment()">💌 post</button>
+          </div>
+          <div class="comment-list" id="comment-list">
+            <div class="comment">
+              <span class="comment-author">@sparkleprincess</span>
+              <span class="comment-text">omg ur page is SO cute bestie 💖✨</span>
+            </div>
+            <div class="comment">
+              <span class="comment-author">@mallgirl2004</span>
+              <span class="comment-text">juicy couture 4ever 🐶 luv ur fits</span>
+            </div>
+            <div class="comment">
+              <span class="comment-author">@bratzdoll</span>
+              <span class="comment-text">ur literally an IT GIRL no cap 👑</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT COLUMN -->
+      <aside class="profile-right">
+
+        <!-- Top 8 -->
+        <div class="card top8-card">
+          <div class="card-title">💗 top 8</div>
+          <div class="top8-grid" id="top8-grid">
+            <div class="top8-item"><div class="top8-avatar">👧</div><div class="top8-name">@sparkle</div></div>
+            <div class="top8-item"><div class="top8-avatar">👸</div><div class="top8-name">@queenbee</div></div>
+            <div class="top8-item"><div class="top8-avatar">🧒</div><div class="top8-name">@bratzdoll</div></div>
+            <div class="top8-item"><div class="top8-avatar">👩</div><div class="top8-name">@lipgloss</div></div>
+            <div class="top8-item"><div class="top8-avatar">🧑</div><div class="top8-name">@mallrat</div></div>
+            <div class="top8-item"><div class="top8-avatar">👦</div><div class="top8-name">@hotboi04</div></div>
+            <div class="top8-item"><div class="top8-avatar">👩‍🦰</div><div class="top8-name">@redhead</div></div>
+            <div class="top8-item"><div class="top8-avatar">👧‍🦱</div><div class="top8-name">@curly</div></div>
+          </div>
+        </div>
+
+        <!-- Lip Gloss Inventory -->
+        <div class="card lipgloss-card">
+          <div class="card-title">💄 lip gloss collection</div>
+          <div class="lipgloss-grid">
+            <div class="gloss-tube" style="--c:#ff69b4" title="Hot Pink Shimmer">💋</div>
+            <div class="gloss-tube" style="--c:#ffb6c1" title="Baby Pink Glow">✨</div>
+            <div class="gloss-tube" style="--c:#c8a4d4" title="Lavender Dream">💜</div>
+            <div class="gloss-tube" style="--c:#ff6b9d" title="Bubblegum Pop">🌸</div>
+            <div class="gloss-tube locked" title="Unlock in Mall">🔒</div>
+            <div class="gloss-tube locked" title="Unlock in Mall">🔒</div>
+          </div>
+        </div>
+
+        <!-- Tamagotchi Pet -->
+        <div class="card tama-card">
+          <div class="card-title">🥚 tamagotchi</div>
+          <div class="tama-screen">
+            <div class="tama-pet" id="tama-pet">🐣</div>
+            <div class="tama-name">Gigi</div>
+            <div class="tama-stats">
+              <div class="tama-stat"><span>❤️</span><div class="tama-bar"><div style="width:80%"></div></div></div>
+              <div class="tama-stat"><span>🍬</span><div class="tama-bar"><div id="tama-hunger" style="width:60%"></div></div></div>
+              <div class="tama-stat"><span>😴</span><div class="tama-bar"><div style="width:45%"></div></div></div>
+            </div>
+          </div>
+          <div class="tama-buttons">
+            <button class="tama-btn" onclick="feedTama()">🍬 feed</button>
+            <button class="tama-btn" onclick="playTama()">🎀 play</button>
+          </div>
+        </div>
+
+        <!-- Flip Phone -->
+        <div class="card phone-card">
+          <div class="card-title">📱 flip phone</div>
+          <div class="flip-phone">
+            <div class="phone-screen">
+              <div class="phone-time" id="phone-time">3:47 PM</div>
+              <div class="phone-wallpaper">💖</div>
+              <div class="phone-notif" id="phone-notif">1 new msg 💌</div>
+            </div>
+          </div>
+          <button class="btn-rhinestone small" onclick="openTexts()">read messages ✉️</button>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- ========== COMING SOON SCREENS ========== -->
+  <div id="screen-avatar" class="screen coming-soon-screen">
+    <div class="coming-soon-inner">
+      <div class="cs-emoji">👗</div>
+      <div class="cs-title">Closet & Avatar</div>
+      <div class="cs-text">customise ur look bestie! dropping soon ✨</div>
+      <button class="btn-rhinestone" onclick="showScreen('profile')">← back to profile</button>
+    </div>
+  </div>
+  <div id="screen-bedroom" class="screen coming-soon-screen">
+    <div class="coming-soon-inner">
+      <div class="cs-emoji">🛏</div>
+      <div class="cs-title">Barbie Bedroom</div>
+      <div class="cs-text">ur dream room is being decorated! 🌸</div>
+      <button class="btn-rhinestone" onclick="showScreen('profile')">← back to profile</button>
+    </div>
+  </div>
+  <div id="screen-minigames" class="screen coming-soon-screen">
+    <div class="coming-soon-inner">
+      <div class="cs-emoji">🎀</div>
+      <div class="cs-title">Mini Games</div>
+      <div class="cs-text">dance battles, shopping sprees & more! coming soon 💃</div>
+      <button class="btn-rhinestone" onclick="showScreen('profile')">← back to profile</button>
+    </div>
+  </div>
+  <div id="screen-shop" class="screen coming-soon-screen">
+    <div class="coming-soon-inner">
+      <div class="cs-emoji">🛍</div>
+      <div class="cs-title">Pink Mall</div>
+      <div class="cs-text">the hottest Y2K boutiques opening soon! 💸</div>
+      <button class="btn-rhinestone" onclick="showScreen('profile')">← back to profile</button>
+    </div>
+  </div>
+
+  <!-- ========== MODALS ========== -->
+
+  <!-- Edit Profile Modal -->
+  <div id="modal-edit-profile" class="modal-overlay" onclick="closeModal('modal-edit-profile')">
+    <div class="modal-box" onclick="e=>e.stopPropagation()">
+      <div class="modal-title">✏️ edit ur profile</div>
+      <label>display name
+        <input class="modal-input" id="edit-name" type="text" value="Barbie Girl" />
+      </label>
+      <label>handle
+        <input class="modal-input" id="edit-handle" type="text" value="@glitterqueen2004" />
+      </label>
+      <label>mood
+        <input class="modal-input" id="edit-mood" type="text" value="💅 fabulous" />
+      </label>
+      <button class="btn-rhinestone" onclick="saveProfile()">💾 save changes</button>
+      <button class="btn-ghost" onclick="closeModal('modal-edit-profile')">cancel</button>
+    </div>
+  </div>
+
+  <!-- Text Messages Modal -->
+  <div id="modal-texts" class="modal-overlay" onclick="closeModal('modal-texts')">
+    <div class="modal-box phone-modal" onclick="e=>e.stopPropagation()">
+      <div class="modal-title">💌 messages</div>
+      <div class="text-thread">
+        <div class="text-msg received">hey r u going 2 the mall l8r? 🛍</div>
+        <div class="text-msg sent">OBVIOUSLY omg i need new lip gloss so bad 💋</div>
+        <div class="text-msg received">luv that 4 u. wear the pink juicy set 👑</div>
+        <div class="text-msg sent">already planning it hehe ✨</div>
+      </div>
+      <div class="text-input-row">
+        <input class="modal-input" id="text-reply" type="text" placeholder="type a msg... 📱" />
+        <button class="btn-rhinestone small" onclick="sendText()">send 💌</button>
+      </div>
+      <button class="btn-ghost" onclick="closeModal('modal-texts')">close</button>
+    </div>
+  </div>
+
+  <script src="js/glitter.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
